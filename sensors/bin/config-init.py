@@ -17,8 +17,8 @@ if hash != hash_old:
         f.write(hash)
 
     with open(f"{settings.secret_dir}/env-mqtt.sh", "w") as f:
-        f.write(f"USERNAME='{settings.MQTT_USERNAME}'\n")
-        f.write(f"PASSWORD='{settings.MQTT_PASSWORD}'\n")
+        f.write(f"USERNAME='{settings.mqtt.username}'\n")
+        f.write(f"PASSWORD='{settings.mqtt.password}'\n")
 
     with open(f"{settings.secret_dir}/env-influxdb.sh", "w") as f:
         f.write(f"INFLUX_ORG='{settings.influx.org}'\n")

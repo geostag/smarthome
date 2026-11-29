@@ -83,8 +83,8 @@ class MqttConn:
             else:
                 print(f"❌ connection failed: {reason_code}")    
 
-        self.user      = settings.MQTT_USERNAME
-        self.password  = settings.MQTT_PASSWORD
+        self.user      = settings.mqtt.username
+        self.password  = settings.mqtt.password
         self.broker    = settings.mqtt.broker
         self.port      = settings.mqtt.port
         self.onMessage = kwargs.get("on_message",onMessage)

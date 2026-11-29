@@ -15,7 +15,6 @@ services:
       TZ: Europe/Berlin
     volumes:
       - ./data/influxdb:/var/lib/influxdb2
-      - ./data/secrets:/etc/smarthome-secrets
       - /usr/share/zoneinfo:/usr/share/zoneinfo:ro
     healthcheck:
       test: ["CMD", "influx", "ping"]
@@ -35,7 +34,6 @@ services:
         condition: service_healthy
     volumes:
       - ./data/grafana:/var/lib/grafana
-      - ./data/secrets:/etc/smarthome-secrets
     environment:
       GF_FEATURE_TOGGLES_PUBLICDASHBOARDS: true
       GF_PUBLIC_DASHBOARDS_ENABLED: true
@@ -47,13 +45,12 @@ services:
   mqtt:
     container_name: sh-mqtt
     image: eclipse-mosquitto
-    env_file:
-      - .env
     ports:
       - "1883:1883"
       - "9001:9001"
     volumes:
       - ./mqtt/config:/mosquitto/config
+      - ./data/secrets/env-mqtt.sh:/etc/smarthome-secrets/env-mqtt.sh
     depends_on:
       influxdb:
         condition: service_healthy

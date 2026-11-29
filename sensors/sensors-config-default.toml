@@ -38,6 +38,8 @@ reserved_power = 8
 broker   = 'mqtt'
 port     = 1883
 topic    = 'tele/+/SENSOR'
+username = 'mqttusername'
+password = 'mqttpassword'
 
 # --- Fritzbox ---
 [fritz]

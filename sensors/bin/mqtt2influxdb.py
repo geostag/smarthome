@@ -76,7 +76,7 @@ def on_message(client, userdata, msg):
 
 # setup MQTT Client 
 client = mqtt.Client( mqtt.CallbackAPIVersion.VERSION2 )
-client.username_pw_set(settings.MQTT_USERNAME, settings.MQTT_PASSWORD)
+client.username_pw_set(settings.mqtt.username, settings.mqtt.password)
 client.on_connect = on_connect
 client.on_message = on_message
 try:
