@@ -84,7 +84,14 @@ class myFritz:
         if self.do_hosts:
             fh = FritzHosts(self.fc)
             self.hosts_seen = {}
-            for h in filter(lambda hi: hi.get("status",False), fh.get_hosts_info()):
+            try:
+                hl = filter(lambda hi: hi.get("status",False), fh.get_hosts_info())
+            except:
+                print("frit2influxdb: failed to get hosts info")
+                hl = []
+                time.sleep(120)
+
+            for h in hl:
                 name = self.devicemap.getMappedName(h["mac"],h["name"])
                 self.hosts_seen[name] = h
                 

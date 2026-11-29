@@ -15,6 +15,7 @@ sensors = []
 #    'mystrom2influxdb.py',
 #    'remotetemperature2influxdb.py',
 #    'smartthings2influxdb.py',
+#    'sunforecast.py',
 #    'zendure2influxdb.py',
 #    'nextcloud-usage2influxdb.py',
 #    'schatzkiste-latest2influxdb.py'
