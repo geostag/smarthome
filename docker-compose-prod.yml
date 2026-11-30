@@ -12,6 +12,7 @@ services:
       DOCKER_INFLUXDB_INIT_BUCKET: ${INFLUX_BUCKET}
       DOCKER_INFLUXDB_INIT_RETENTION: ${INFLUX_RETENTION}
       DOCKER_INFLUXDB_INIT_ADMIN_TOKEN: ${INFLUX_TOKEN}
+      INFLUXD_LOG_LEVEL: error
       TZ: Europe/Berlin
     volumes:
       - ./data/influxdb:/var/lib/influxdb2
