@@ -1,11 +1,9 @@
 services:
   config-init:
     container_name: sh-config-init
+    image: ghcr.io/geostag/smarthome-sensors:latest
     environment:
       - TZ=Europe/Berlin
-    build:
-      context: .
-      dockerfile: sensors/sensors.Dockerfile
     volumes:
       - ./data/sensors:/app/sensors
       - ./sensors-config.toml:/app/sensors-config.toml
