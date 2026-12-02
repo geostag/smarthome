@@ -1,6 +1,6 @@
 from lib.config import settings
 from pathlib import Path
-import json, hashlib, os
+import json, hashlib, os, sys
 
 # check and update config-hash
 hash_old = ""
@@ -21,6 +21,9 @@ if hash != hash_old:
         f.write(f"PASSWORD='{settings.mqtt.password}'\n")
 
     with open(f"{settings.secret_dir}/env-influxdb.sh", "w") as f:
+        f.write(f"INFLUXDB_INIT_USERNAME='{settings.influx.username}'\n")
+        f.write(f"INFLUXDB_INIT_PASSWORD='{settings.influx.password}'\n")
+        f.write(f"INFLUX_TOKEN='{settings.influx.token}'\n")
         f.write(f"INFLUX_ORG='{settings.influx.org}'\n")
         f.write(f"INFLUX_BUCKET='{settings.influx.bucket}'\n")
         f.write(f"INFLUX_RETENTION='{settings.influx.retention}'\n")
@@ -28,13 +31,26 @@ if hash != hash_old:
         f.write(f"INFLUX_DERIVED_RETENTION='{settings.influx.derived_retention}'\n")
         f.write(f"INFLUX_LONGRANGE_BUCKET='{settings.influx.longrange_bucket}'\n")
         f.write(f"INFLUX_LONGRANGE_RETENTION='{settings.influx.longrange_retention}'\n")
-        f.write(f"INFLUX_URL='{settings.influx.url}'\n")
-
-    with open(f"{settings.secret_dir}/env-grafana.sh", "w") as f:
-        f.write(f"USERID='{settings.grafana.userid}'\n")
 
     with open(f"{settings.secret_dir}/env-sensors.sh", "w") as f:
         sl = " ".join(settings.sensors)
         f.write(f"SENSORS='{sl}'\n")
+        f.write(f"INFLUX_URL='{settings.influx.url}'\n")
+        f.write(f"INFLUX_TOKEN='{settings.influx.token}'\n")
+        f.write(f"INFLUX_ORG='{settings.influx.org}'\n")
+        f.write(f"INFLUX_BUCKET='{settings.influx.bucket}'\n")
+        f.write(f"INFLUX_LONGRANGE_BUCKET='{settings.influx.longrange_bucket}'\n")
 
-    print("ATTENTION >>> update configs - restart all containers <<<")
+    with open(f"{settings.secret_dir}/.env", "w") as f:
+        f.write(f"USERID='{settings.grafana.userid}'\n")
+        f.write(f"INFLUX_TOKEN='{settings.influx.token}'\n")
+        f.write(f"INFLUX_ORG='{settings.influx.org}'\n")
+        f.write(f"INFLUX_BUCKET='{settings.influx.bucket}'\n")
+        f.write(f"INFLUX_RETENTION='{settings.influx.retention}'\n")
+        f.write(f"INFLUXDB_INIT_USERNAME='{settings.influx.username}'\n")
+        f.write(f"INFLUXDB_INIT_PASSWORD='{settings.influx.password}'\n")
+
+    print("config updated - restart docker containers to apply changes")
+    sys.exit(1)
+
+

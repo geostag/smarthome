@@ -1,12 +1,8 @@
-# minimized images from
-#   https://www.minimus.io/
 services:
   config-init:
     container_name: sh-config-init
     environment:
       - TZ=Europe/Berlin
-    env_file:
-      - .env
     build:
       context: .
       dockerfile: sensors/sensors.Dockerfile
@@ -22,6 +18,8 @@ services:
     image: influxdb:2
     ports:
       - "8086:8086"
+    env_file:
+      - ./data/secrets/env-influxdb.sh
     environment:
       DOCKER_INFLUXDB_INIT_MODE: setup
       DOCKER_INFLUXDB_INIT_USERNAME: ${INFLUXDB_INIT_USERNAME}
@@ -39,12 +37,15 @@ services:
         condition: service_completed_successfully
     healthcheck:
       test: ["CMD", "influx", "ping"]
-      interval: 10s
+      interval: 5s
       timeout: 5s
-      retries: 12
+      retries: 24
     restart: unless-stopped
 
   grafana:
+    env_file:
+      - ./data/secrets/env-grafana.sh
+      - ./data/secrets/env-grafana-token.sh
     image: grafana/grafana
     container_name: sh-grafana
     user: "${USERID}"
@@ -54,7 +55,7 @@ services:
       influxdb:
         condition: service_healthy
     volumes:
-      - ./data/grafana/lib:/var/lib/grafana
+      - ./data/grafana:/var/lib/grafana
     environment:
       GF_FEATURE_TOGGLES_PUBLICDASHBOARDS: true
       GF_PUBLIC_DASHBOARDS_ENABLED: true
@@ -72,17 +73,21 @@ services:
     volumes:
       - ./mqtt/config:/mosquitto/config
       - ./data/secrets/env-mqtt.sh:/etc/smarthome-secrets/env-mqtt.sh
+    env_file:
+      - ./data/secrets/env-mqtt.sh
     depends_on:
-      influxdb:
-        condition: service_healthy
+      config-init:
+        condition: service_completed_successfully
     entrypoint: ["/mosquitto/config/entrypoint-mqtt.sh"]
+    restart: unless-stopped
 
   sensors:
     container_name: sh-sensors
     environment:
       - TZ=Europe/Berlin
     env_file:
-      - .env
+      - ./data/secrets/env-sensors.sh
+      - ./data/secrets/env-sensors-token.sh
     build:
       context: .
       dockerfile: sensors/sensors.Dockerfile
@@ -95,5 +100,4 @@ services:
     volumes:
       - ./data/sensors:/app/sensors
       - ./sensors-config.toml:/app/sensors-config.toml
-      - ./data/secrets:/etc/smarthome-secrets
     restart: unless-stopped

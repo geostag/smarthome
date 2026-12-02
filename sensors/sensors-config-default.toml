@@ -2,9 +2,6 @@ query_interval = 60
 dynamic_config_path = '/cproj/Home-IT/smarthome/PV-PARAMETER.md'
 appdir = '/app/sensors'
 
-MQTT_USERNAME = 'mqtt-username'
-MQTT_PASSWORD = 'mqtt-password'
-
 secret_dir = '/etc/smarthome-secrets'
 
 sensors = []
@@ -93,4 +90,3 @@ derived_retention='1830d'
 longrange_bucket='longrange'
 longrange_retention=''
 url = 'http://influxdb:8086'
-fake = 'q'
