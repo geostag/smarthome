@@ -61,7 +61,7 @@ def on_message(client, userdata, msg):
             for k,v in d["ENERGY"].items():
                 INFLUX.write("tasmota",k,v,{"room": "keller", "domain": "electricity", "electric": "swm" })
                 
-            p = d["ENERGY"]["Power"]
+            p = d["ENERGY"].get("Power", 0)
             if p < 0:
                 INFLUX.write("tasmota","upstream",  p,{"room": "keller", "domain": "electricity", "electric": "swm" })
                 INFLUX.write("tasmota","downstream",0,{"room": "keller", "domain": "electricity", "electric": "swm" })
