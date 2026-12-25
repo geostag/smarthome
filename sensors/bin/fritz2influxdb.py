@@ -23,18 +23,19 @@ class Mapdevice:
 
     def readmap(self):
         try:
-            t = json.loads(self.nextcloud.getFile(settings.fritz.devicemap,cachetime = DEVICEMAPCACHETIME - 2))
-            self.devices = t["devices"]
-            self.alwayson = t["alwayson"]
-            self.macmap = {}
-            for mac,info in self.devices.items():
-                self.macmap[mac] = info["name"]
-                
-            self.read_devicemap_last = time.time()
+            dm = self.nextcloud.getFile(settings.fritz.devicemap,cachetime = DEVICEMAPCACHETIME - 2)
+            if dm != "":
+                t = json.loads(dm)
+                self.devices = t["devices"]
+                self.alwayson = t["alwayson"]
+                self.macmap = {}
+                for mac,info in self.devices.items():
+                    self.macmap[mac] = info["name"]
+                    
+                self.read_devicemap_last = time.time()
 
         except:
-            print(traceback.format_exc())
-            print(f"failed to download DEVICEMAP '{settings.fritz.devicemap}'")
+            print(f"failed to download or read DEVICEMAP '{settings.fritz.devicemap}'")
             
     def getMappedName(self,mac,default=""):
         if self.read_devicemap_last < time.time() - DEVICEMAPCACHETIME:
